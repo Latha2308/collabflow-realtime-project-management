@@ -31,6 +31,7 @@ build/
 .env.local
 .env.*.local
 .env.docker
+.env.prod
 
 # Testing
 .coverage
@@ -56,3 +57,9 @@ Thumbs.db
 .cache/
 .parcel-cache/
 .turbo/
+
+# Portfolio preparation temporary files
+PORTFOLIO_PREPARATION_PLAN.md
+VALIDATION_REPORT.md
+COMMIT_CHECKLIST.md
+IMPLEMENTATION_SUMMARY.txt

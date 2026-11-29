@@ -27,6 +27,24 @@ The project showcases:
 ![Analytics Dashboard](docs/screenshots/03-analytics.png)
 *Project metrics, completion trends, and graph analysis showing task dependencies and critical paths*
 
+## Live Demo - Real-Time Collaboration
+
+**Watch the real-time collaboration demo:**
+
+[Watch the real-time collaboration demo](docs/demo/realtime-collaboration-demo.mov)
+
+*19-second demonstration showing two browser windows connected to the same AWS-deployed project board. When a task is moved in one window, it automatically appears in the other window without page refresh - demonstrating WebSocket-based real-time collaboration.*
+
+**What you'll see:**
+- Two browser windows displaying the same Kanban board
+- Task dragged from one column to another in the left window
+- Right window automatically updates via WebSocket (no manual refresh)
+- Automatic real-time synchronization over production HTTPS/WSS connection
+
+**Live Production URL:** https://3-15-199-73.sslip.io *(available during portfolio review)*
+
+For detailed demo materials, technical implementation, and screenshot capture instructions, see **[docs/demo/](docs/demo/)**.
+
 ## The Problem
 
 Coordinating work across a team requires visibility into what's being done, what's blocked, and what needs to happen next. Task dependencies create constraints—Task B can't start until Task A finishes—but tracking those relationships manually is error-prone. Real-time updates matter when multiple people are working on the same project: seeing changes as they happen reduces confusion and duplicate work.
@@ -79,6 +97,9 @@ Utility-first styling with pre-built accessible components. @dnd-kit provides dr
 
 **Testing:** Pytest (backend), Vitest (frontend), Playwright (E2E)  
 81 backend tests cover API endpoints, graph algorithms, WebSocket logic, security, and CSRF protection. 26 frontend tests cover stores, utilities, and API client behavior.
+
+**Deployment:** Docker + Docker Compose + Caddy  
+Containerized deployment with multi-stage builds for production optimization. Caddy handles automatic HTTPS/TLS certificate management and reverse proxying. Deployed to AWS EC2 for portfolio demonstration.
 
 ## Architecture
 
@@ -257,15 +278,94 @@ docker-compose logs -f backend
 **Environment Variables:**  
 See `.env.example` for required variables. Docker Compose provides sensible defaults. For production, generate a strong `SECRET_KEY` and configure `DATABASE_URL`.
 
+## AWS Production Deployment
+
+This project has been deployed to AWS EC2 to demonstrate production containerization, HTTPS configuration, and real-time WebSocket collaboration in a live environment.
+
+**Live Demo:** https://3-15-199-73.sslip.io *(Available during portfolio review period)*
+
+### Deployment Architecture
+
+```
+Internet (HTTPS/WSS)
+         ↓
+┌────────────────────────────────────────┐
+│  AWS EC2 (us-east-2)                   │
+│  Ubuntu 24.04 · m7i-flex.large         │
+│                                         │
+│  ┌──────────────────────────────────┐  │
+│  │  Caddy Reverse Proxy             │  │
+│  │  • Automatic HTTPS/TLS           │  │
+│  │  • WebSocket upgrade             │  │
+│  │  • Let's Encrypt certificates    │  │
+│  └──────┬────────────────────┬──────┘  │
+│         │                    │          │
+│    ┌────▼─────┐      ┌──────▼──────┐   │
+│    │ FastAPI  │      │ React+Nginx │   │
+│    │ Backend  │      │  Frontend   │   │
+│    │ (Docker) │      │  (Docker)   │   │
+│    └────┬─────┘      └─────────────┘   │
+│         │                               │
+│    ┌────▼──────────┐                    │
+│    │  PostgreSQL   │                    │
+│    │  (Docker)     │                    │
+│    └───────────────┘                    │
+└────────────────────────────────────────┘
+```
+
+### Technologies Demonstrated
+
+**Infrastructure:**
+- AWS EC2 compute with security groups
+- Docker multi-stage builds for production optimization
+- Caddy reverse proxy with automatic TLS
+- PostgreSQL persistence with Docker volumes
+
+**Security:**
+- HTTPS enforcement (Secure cookies, WSS)
+- HttpOnly, SameSite=strict cookie flags
+- CSRF protection on state-changing operations
+- Rate limiting on authentication endpoints
+- Strong secret validation (64+ char JWT secret)
+- Production environment security hardening
+
+**Performance:**
+- Nginx static file serving (774 KB bundle, 224 KB gzipped)
+- Production-optimized Vite build
+- Containerized deployment
+
+### Verified Functionality
+
+✅ **Secure HTTPS Access** - Valid TLS certificate, automatic HTTP→HTTPS redirect  
+✅ **User Authentication** - HttpOnly cookie-based JWT sessions  
+✅ **Workspace Management** - Multi-tenant organization with role-based access  
+✅ **Project Management** - CRUD operations with permission validation  
+✅ **Kanban Board** - Drag-and-drop task management across five workflow stages  
+✅ **Real-Time Collaboration** - WebSocket synchronization between multiple browser windows without refresh  
+✅ **Task Dependencies** - Directed acyclic graph validation with cycle detection  
+✅ **Analytics Dashboard** - Project metrics, completion trends, critical path analysis
+
+**Note:** Functionality verified manually in production deployment via browser testing. Full automated test suite (81 backend tests, 26 frontend tests) runs in local development environment using Docker Compose.  
+
+### Live Demo Materials
+
+See **[docs/demo/](docs/demo/)** for production screenshots and real-time collaboration demonstrations.
+
+### Complete Deployment Documentation
+
+For detailed AWS architecture, Docker configuration, security considerations, deployment procedures, and resource cleanup instructions, see **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+
+**Note:** This is a temporary portfolio demonstration deployment. The public URL will be decommissioned after the interview period to avoid ongoing AWS costs (~$50-55/month). All deployment documentation, architecture details, and demo materials remain available in this repository.
+
 ## Running Tests
 
-**Backend (81 tests):**
+**Backend (81 tests - local development):**
 ```bash
 docker-compose exec backend pytest tests/ -v
 ```
 Covers authentication, authorization, task CRUD, dependency validation, graph algorithms, WebSocket broadcasting, security hardening, and CSRF protection.
 
-**Frontend (26 tests):**
+**Frontend (26 tests - local development):**
 ```bash
 docker-compose exec frontend npm test -- --run
 ```
