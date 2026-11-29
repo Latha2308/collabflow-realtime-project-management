@@ -23,7 +23,7 @@ describe('API Service CSRF Token Handling', () => {
       status: 200,
       json: async () => ({ id: '123', title: 'Test Task' }),
     });
-    global.fetch = mockFetch;
+    globalThis.fetch = mockFetch;
 
     // Import after setting up mocks
     const { tasksApi } = await import('./api');
@@ -57,7 +57,7 @@ describe('API Service CSRF Token Handling', () => {
       status: 200,
       json: async () => ({ id: '123', status: 'done' }),
     });
-    global.fetch = mockFetch;
+    globalThis.fetch = mockFetch;
 
     const { tasksApi } = await import('./api');
 
@@ -81,7 +81,7 @@ describe('API Service CSRF Token Handling', () => {
       ok: true,
       status: 204,
     });
-    global.fetch = mockFetch;
+    globalThis.fetch = mockFetch;
 
     const { tasksApi } = await import('./api');
 
@@ -106,7 +106,7 @@ describe('API Service CSRF Token Handling', () => {
       status: 200,
       json: async () => [{ id: '123' }],
     });
-    global.fetch = mockFetch;
+    globalThis.fetch = mockFetch;
 
     const { tasksApi } = await import('./api');
 
@@ -133,7 +133,7 @@ describe('API Service CSRF Token Handling', () => {
       statusText: 'Forbidden',
       json: async () => ({ detail: 'CSRF token missing' }),
     });
-    global.fetch = mockFetch;
+    globalThis.fetch = mockFetch;
 
     const { tasksApi } = await import('./api');
 
