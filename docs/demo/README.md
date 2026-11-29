@@ -2,9 +2,11 @@
 
 ## Overview
 
-This directory contains demonstration materials from the live AWS EC2 deployment, showcasing real-time WebSocket collaboration, production security configuration, and full-stack application deployment.
+This directory contains demonstration materials from the AWS EC2 deployment, showcasing real-time WebSocket collaboration, production security configuration, and full-stack application deployment.
 
-**Production URL:** https://3-15-199-73.sslip.io *(Available during portfolio review period)*
+**Deployment Status:** Successfully deployed to AWS EC2, tested, and documented. The instance was intentionally terminated after capturing demo materials to avoid ongoing costs.
+
+**Historical URL:** https://3-15-199-73.sslip.io (inactive - instance terminated November 2026)
 
 ---
 

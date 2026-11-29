@@ -2,13 +2,13 @@
 
 ## Overview
 
-This document describes the production deployment of CollabFlow to AWS EC2 for portfolio demonstration purposes. The deployment showcases Docker containerization, HTTPS/TLS configuration, WebSocket real-time collaboration over secure connections, and production security hardening.
+This document describes the production deployment of CollabFlow to AWS EC2 for portfolio demonstration purposes. The deployment showcased Docker containerization, HTTPS/TLS configuration, WebSocket real-time collaboration over secure connections, and production security hardening.
 
-**Live Demo:** https://3-15-199-73.sslip.io *(Available during portfolio review period)*
+**Deployment Status:** Successfully deployed, tested, and documented. EC2 instance was intentionally terminated after capturing demo materials to avoid ongoing AWS costs (~$50/month).
 
 **Deployment Type:** One-time AWS demonstration deployment  
 **Purpose:** Software Engineering portfolio showcase  
-**Cost Management:** Manual teardown after interview period to avoid ongoing charges
+**Historical URL:** https://3-15-199-73.sslip.io (inactive - instance terminated)
 
 ---
 

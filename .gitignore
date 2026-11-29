@@ -63,3 +63,11 @@ PORTFOLIO_PREPARATION_PLAN.md
 VALIDATION_REPORT.md
 COMMIT_CHECKLIST.md
 IMPLEMENTATION_SUMMARY.txt
+FINAL_COMMIT_PROPOSAL.md
+FINAL_COMMIT_SUMMARY.md
+FINAL_SECURITY_CHECK.md
+GITHUB_ACTIONS_FIX.md
+
+# Screenshot capture scripts (development utilities)
+scripts/capture_screenshots.py
+scripts/verify_screenshots.py
